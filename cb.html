@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Hikaya Uploader OAuth callback</title><main><h1>Hikaya Uploader</h1><p id="message">No active authorization response.</p><output id="result" hidden></output></main><script>
 'use strict';
-const p=new URLSearchParams(location.hash.slice(1));
+const q=new URLSearchParams(location.search);
+const p=q.has('code')||q.has('error')?q:new URLSearchParams(location.hash.slice(1));
 history.replaceState(null,'',location.pathname);
 const code=p.get('code'), state=p.get('state');
 if(code && state){
